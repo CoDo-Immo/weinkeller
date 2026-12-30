@@ -1,3 +1,16 @@
+# Mein Weinkeller – Release Notes v5.1
+
+**Datum:** 30.12.2026 · **Vorherige Version:** v5.0 (Rollback-Punkt `weinkeller_v5.0.html`)
+
+- **Geschmacksrichtungen (vegetarische Küche):** neues Feld `wines.geschmack` (`text[]`, geordnet: 1. Eintrag = Hauptrichtung, max. 2 Nebenrichtungen). Werte: `frisch`, `gruen`, `cremig`, `erdig`, `roestig`, `tomatig`, `suesslich`, `scharf`, `dessert`; per Check-Constraint abgesichert.
+- **Kachelgruppe «Nach Geschmack»** (9 Kacheln) auf der Startseite. Kachel = Haupt- oder Nebenrichtung; in der Liste stehen Weine mit dieser Hauptrichtung zuerst.
+- **Filter «Geschmack»** im Filterpanel (Mehrfachauswahl, ODER), Hauptrichtung als Etikett auf der Weinkarte.
+- **Detailansicht:** kleines Geschmacksrad mit Haupt- und Nebenrichtungen. **Formular:** Auswahl per Antippen in Reihenfolge.
+- Lücken-Finder und CSV-Export (neue Spalte «Geschmack» nach «Eignung») ergänzt.
+- **Datenbank-Migration:** `add_geschmack_column.sql`; Zuordnung aller 88 Weine: `geschmack_zuordnung_20261230.sql` – beide am 30.12.2026 ausgeführt. Bedienungsanleitung v5.1 (HTML) nachgeführt.
+
+---
+
 # Mein Weinkeller – Release Notes v5.0
 
 **Datum:** 20.11.2026 · **Vorherige Version:** v4.7 (Rollback-Punkt `weinkeller_v4.7.html`)

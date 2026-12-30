@@ -288,6 +288,15 @@ body.view-tiles .app-layout{display:none!important;}
 .kt-flag{width:36px;height:24px;border-radius:3px;box-shadow:0 0 0 1px var(--bd);display:block;}
 .kt-flag.sq{width:24px;}
 .kt-emoji{font-size:24px;}
+/* ── v5.1 Geschmacksrichtungen ── */
+.gm-chip{font-family:inherit;display:inline-flex;align-items:center;gap:5px;}
+.gm-chip b{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:9px;background:var(--wr);color:#fff;font-size:10px;font-weight:700;}
+.gm-hint{font-size:11px;color:var(--tm);margin-top:5px;line-height:1.4;}
+.gm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.gm-line{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--bd);}
+.gm-line svg{width:64px;height:64px;flex-shrink:0;}
+.gm-main{font-size:14px;font-weight:700;color:var(--tx);}
+.gm-sub{font-size:12px;color:var(--tm);line-height:1.45;margin-top:2px;}
 .kt-empty{text-align:center;color:var(--tm);padding:40px 10px;font-size:14px;}
 .kachel-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--cs);border-bottom:1px solid var(--bd);font-size:13px;font-weight:700;color:var(--wr);}
 .kachel-bar .kb-lbl{flex:1;display:flex;align-items:center;gap:6px;min-width:0;}
@@ -333,7 +342,7 @@ body.view-tiles .app-layout{display:none!important;}
       <h1><i class="ti ti-bottle" aria-hidden="true"></i> Mein Weinkeller</h1>
       <span id="viewerBadge" style="display:none;font-size:10px;font-weight:700;color:#185FA5;background:#E6F1FB;border:0.5px solid #85B7EB;border-radius:20px;padding:2px 7px;letter-spacing:.02em;">👁 Viewer</span>
       <button class="icon-btn" onclick="openToday()" title="Heutige Weinliste" aria-label="Heutige Weinliste" style="margin-left:auto;"><i class="ti ti-list-details" aria-hidden="true"></i></button>
-      <a class="icon-btn" href="https://codo-immo.github.io/weinkeller/Weinkeller_Bedienungsanleitung_v5.0.html" target="_blank" rel="noopener" title="Bedienungsanleitung" style="margin-left:6px;"><i class="ti ti-help" aria-hidden="true"></i></a>
+      <a class="icon-btn" href="https://codo-immo.github.io/weinkeller/Weinkeller_Bedienungsanleitung_v5.1.html" target="_blank" rel="noopener" title="Bedienungsanleitung" style="margin-left:6px;"><i class="ti ti-help" aria-hidden="true"></i></a>
       <button class="icon-btn" onclick="openRebsorten()" title="Rebsorten" style="margin-left:6px;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6v2.4"/><path d="M12.2 6c1.5 -1.4 3.6 -.7 3.4 1.2"/><circle cx="8.6" cy="9.8" r="2"/><circle cx="12" cy="9.8" r="2"/><circle cx="15.4" cy="9.8" r="2"/><circle cx="10.3" cy="13.3" r="2"/><circle cx="13.7" cy="13.3" r="2"/><circle cx="12" cy="16.8" r="2"/></svg></button>
       <button class="icon-btn" onclick="openWeingueter()" title="Weingüter" style="margin-left:6px;"><i class="ti ti-building-castle" aria-hidden="true"></i></button>
       <a class="icon-btn" href="https://codo-immo.github.io/weinkeller/Weinkeller_weinkombinationen.html" target="_blank" rel="noopener" title="Weinkombinationen" style="margin-left:6px;"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i></a>
@@ -374,6 +383,10 @@ body.view-tiles .app-layout{display:none!important;}
     <div class="fp-row">
       <div class="fp-lbl">Degustation</div>
       <input class="fp-select" type="text" id="f-degustation-filter" placeholder="z.B. würzig, fruchtig, mineralisch…" oninput="renderList()" style="height:38px;">
+    </div>
+    <div class="fp-row">
+      <div class="fp-lbl">Geschmack <span style="font-weight:400;color:var(--ts);">(Mehrfachauswahl)</span></div>
+      <div class="chip-row" id="fc-gesch"></div>
     </div>
     <div class="fp-row">
       <div class="fp-lbl">Land</div>
@@ -450,7 +463,7 @@ body.view-tiles .app-layout{display:none!important;}
   </div>
   </div><!-- /app-layout -->
   <button class="fab" id="fab" onclick="openAdd()"><i class="ti ti-plus" aria-hidden="true"></i></button>
-  <footer class="app-footer"><span id="footCount">0 Weine</span> · <span class="foot-version">v5.0</span></footer>
+  <footer class="app-footer"><span id="footCount">0 Weine</span> · <span class="foot-version">v5.1</span></footer>
 </div>
 
 
@@ -670,6 +683,10 @@ body.view-tiles .app-layout{display:none!important;}
     <div class="fgrid">
       <div class="fg full"><label>Degustation</label><textarea id="f-degustation" placeholder="Farbe, Nase, Gaumen, Abgang…"></textarea></div>
       <div class="fg full"><label>Eignung</label><textarea id="f-eignung" placeholder="z.B. Aperitif, Fleisch, Käse, Dessert"></textarea></div>
+      <div class="fg full"><label>Geschmacksrichtung (vegetarische Küche)</label>
+        <div class="chip-row" id="gmForm"></div>
+        <div class="gm-hint">Erste Auswahl = Hauptrichtung, dazu höchstens zwei Nebenrichtungen. Nochmals antippen entfernt sie.</div>
+      </div>
       <div class="fg full"><label>Trinktemperatur</label><input id="f-trinktemperatur" type="text" placeholder="z.B. 16–18 °C"></div>
       <div class="fg full"><label>Dekantierung</label><input id="f-dekantierung" type="text" placeholder="z.B. 90 Minuten, 60–90 Minuten, nicht empfohlen"></div>
       <div class="fg full"><label>Ausbau</label><textarea id="f-ausbau" placeholder="z.B. Barrique 18 Monate&#10;Zeilenumbrüche möglich"></textarea></div>
@@ -778,7 +795,7 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
 let wines=[],editingId=null,currentUser=null,isSaving=false,isViewer=false;
-let fTyp='',fStatus='',fTrink='ok',fMinBew=0,fAnbau='',fEignung='',fLand='';const fInv=new Set();
+let fTyp='',fStatus='',fTrink='ok',fMinBew=0,fAnbau='',fEignung='',fLand='';const fInv=new Set(),fGesch=new Set();
 
 const FLAGS={'Frankreich':'🇫🇷','Italien':'🇮🇹','Spanien':'🇪🇸','Deutschland':'🇩🇪','Österreich':'🇦🇹','Schweiz':'🇨🇭','Portugal':'🇵🇹','Griechenland':'🇬🇷','Ungarn':'🇭🇺','Kroatien':'🇭🇷','Slowenien':'🇸🇮','Rumänien':'🇷🇴','Bulgarien':'🇧🇬','England':'🏴󠁧󠁢󠁥󠁮󠁧󁿢','Georgien':'🇬🇪','USA':'🇺🇸','Argentinien':'🇦🇷','Chile':'🇨🇱','Australien':'🇦🇺','Neuseeland':'🇳🇿','Südafrika':'🇿🇦'};
 function flagOf(land){return FLAGS[land]||'';}
@@ -897,8 +914,8 @@ function anbauDV(a){const m=ANBAU_META[a];if(!m)return a;return`<span class="${m
 function toggleFilter(){const p=document.getElementById('filterPanel'),btn=document.getElementById('filterToggle');btn.classList.toggle('active',p.classList.toggle('open'));}
 function toggleChip(el,group,val){el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');if(group==='typ')fTyp=val;else if(group==='status')fStatus=val;else if(group==='trink')fTrink=val;else if(group==='anbau')fAnbau=val;renderList();}
 function setMinBew(n){fMinBew=n;for(let i=1;i<=4;i++)document.getElementById('sb'+i).classList.toggle('on',i<=n&&n>0);renderList();}
-function clearAllFilters(){fTyp='';fStatus='';fTrink='';fMinBew=0;fAnbau='';fEignung='';fLand='';fInv.clear();document.getElementById('f-eignung-filter').value='';document.getElementById('f-name-filter').value='';document.getElementById('fc-land-select').value='';document.getElementById('f-sorte-filter').value='';document.getElementById('f-degustation-filter').value='';['fc-typ','fc-status','fc-trink','fc-anbau'].forEach(id=>{document.querySelectorAll('#'+id+' .chip').forEach((c,i)=>c.classList.toggle('on',i===0));});for(let i=1;i<=4;i++)document.getElementById('sb'+i).classList.remove('on');renderList();}
-function hasActiveFilters(){return fInv.size>0||fTyp||fStatus||fTrink||fMinBew>0||fAnbau||fEignung||fLand||document.getElementById('f-sorte-filter').value||document.getElementById('f-degustation-filter').value;}
+function clearAllFilters(){fTyp='';fStatus='';fTrink='';fMinBew=0;fAnbau='';fEignung='';fLand='';fInv.clear();fGesch.clear();document.getElementById('f-eignung-filter').value='';document.getElementById('f-name-filter').value='';document.getElementById('fc-land-select').value='';document.getElementById('f-sorte-filter').value='';document.getElementById('f-degustation-filter').value='';['fc-typ','fc-status','fc-trink','fc-anbau'].forEach(id=>{document.querySelectorAll('#'+id+' .chip').forEach((c,i)=>c.classList.toggle('on',i===0));});for(let i=1;i<=4;i++)document.getElementById('sb'+i).classList.remove('on');renderList();}
+function hasActiveFilters(){return fInv.size>0||fGesch.size>0||fTyp||fStatus||fTrink||fMinBew>0||fAnbau||fEignung||fLand||document.getElementById('f-sorte-filter').value||document.getElementById('f-degustation-filter').value;}
 
 function populateLandFilter(){var sel=document.getElementById("fc-land-select");var prev=sel.value;var lands=[...new Set(wines.filter(function(w){return !kachel||kachel.test(w)}).map(function(w){return w.land||""}).filter(function(l){return l}))].sort(function(a,b){return a.localeCompare(b,"de")});sel.innerHTML="<option value=\"\">(Alle)</option>"+lands.map(function(l){return "<option value=\""+l+"\">"+(FLAGS[l]||"")+" "+l+"</option>"}).join("");if(lands.indexOf(prev)>=0)sel.value=prev;}
 /* ── v5.0 Kachelübersicht ── */
@@ -913,6 +930,54 @@ const KACHELN={
   over:{label:'Überfällig',icon:'<i class="ti ti-building-warehouse" style="color:#A32D2D"></i>',test:w=>lagerOk(w)&&trinkStatus(w)==='over'},
   sonst:{label:'Sonstige',icon:'<i class="ti ti-building-warehouse" style="color:#185FA5"></i>',test:w=>!lagerOk(w)||(trinkStatus(w)!=='ok'&&trinkStatus(w)!=='over')}
 };
+/* ── v5.1 Geschmacksrichtungen: wines.geschmack = geordnete Liste, 1. Eintrag = Hauptrichtung ── */
+const GESCH={
+  frisch:{a:'Frisch',b:'roh',ic:'salad',c:'#1D9E75',g:'Salate, Gazpacho, Apéro'},
+  gruen:{a:'Grün',b:'kräuterig',ic:'leaf',c:'#639922',g:'Spargel, Bärlauch, Salbei'},
+  cremig:{a:'Cremig',b:'nussig',ic:'cheese',c:'#D9A520',g:'Rahm, Käse, Nussbutter'},
+  erdig:{a:'Erdig',b:'umami',ic:'mushroom',c:'#8A6242',g:'Pilze, Trüffel, Linsen'},
+  roestig:{a:'Röstig',b:'rauchig',ic:'flame',c:'#6F7480',g:'Grillgemüse, Auberginen'},
+  tomatig:{a:'Tomatig',b:'säuerlich',ic:'bowl-spoon',c:'#D13B3B',g:'Sugo, Parmigiana, Ratatouille'},
+  suesslich:{a:'Süsslich',b:'wurzelig',ic:'carrot',c:'#E07B2A',g:'Kürbis, Randen, Rüebli'},
+  scharf:{a:'Scharf',b:'exotisch',ic:'pepper',c:'#C2417C',g:'Curry, Ingwer, Marokkogewürz'},
+  dessert:{a:'Dessert',b:'Blaukäse',ic:'cake',c:'#7F77DD',g:'Süssspeisen, eingemachte Früchte, Blauschimmelkäse'}
+};
+const GESCH_KEYS=Object.keys(GESCH),GESCH_MAX=3;
+function geschLabel(k){return GESCH[k].a+' & '+GESCH[k].b;}
+function geschOf(w){return Array.isArray(w.geschmack)?w.geschmack.filter(k=>GESCH[k]):[];}
+GESCH_KEYS.forEach(k=>{const g=GESCH[k];KACHELN['g_'+k]={label:`${g.a} &amp; ${g.b}`,tile:`${g.a}<br>&amp; ${g.b}`,gesch:k,icon:`<i class="ti ti-${g.ic}" style="color:${g.c}"></i>`,test:w=>geschOf(w).includes(k)};});
+function renderGeschChips(){
+  const el=document.getElementById('fc-gesch');if(!el)return;
+  el.innerHTML=GESCH_KEYS.map(k=>`<span class="chip${fGesch.has(k)?' on':''}" onclick="toggleGesch('${k}')"><span class="gm-dot" style="background:${GESCH[k].c}"></span>${GESCH[k].a} &amp; ${GESCH[k].b}</span>`).join('');
+}
+function toggleGesch(k){if(fGesch.has(k))fGesch.delete(k);else fGesch.add(k);renderList();}
+let formGesch=[];
+function setFormGesch(a){formGesch=(a||[]).slice(0,GESCH_MAX);renderFormGesch();}
+function renderFormGesch(){
+  const el=document.getElementById('gmForm');if(!el)return;
+  el.innerHTML=GESCH_KEYS.map(k=>{const i=formGesch.indexOf(k);return`<button type="button" class="chip gm-chip${i>=0?' on':''}" aria-pressed="${i>=0}" onclick="tapFormGesch('${k}')">${i>=0?`<b>${i+1}</b>`:''}${GESCH[k].a} &amp; ${GESCH[k].b}</button>`;}).join('');
+}
+function tapFormGesch(k){
+  const i=formGesch.indexOf(k);
+  if(i>=0)formGesch.splice(i,1);
+  else if(formGesch.length<GESCH_MAX)formGesch.push(k);
+  else return;
+  renderFormGesch();
+}
+function geschRad(ks){
+  const seg=GESCH_KEYS.filter(k=>k!=='dessert'),P=(r,a)=>(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1);
+  const paths=seg.map((k,i)=>{
+    const a=-Math.PI/2+i*Math.PI/4,b=a+Math.PI/4,n=ks.indexOf(k),R=n===0?48:n>0?40:34;
+    return`<path d="M${P(17,a)}L${P(R,a)}A${R} ${R} 0 0 1 ${P(R,b)}L${P(17,b)}A17 17 0 0 0 ${P(17,a)}Z" fill="${n>=0?GESCH[k].c:'var(--cs)'}" fill-opacity="${n>0?.55:1}" stroke="var(--cb)" stroke-width="2"/>`;
+  }).join('');
+  return`<svg viewBox="0 0 100 100" aria-hidden="true">${paths}<circle cx="50" cy="50" r="13" fill="${ks.includes('dessert')?GESCH.dessert.c:'var(--cs)'}"/></svg>`;
+}
+function geschLine(w){
+  const ks=geschOf(w);if(!ks.length)return'';
+  const n=ks.slice(1).map(k=>`${GESCH[k].a} &amp; ${GESCH[k].b}`).join(', ');
+  return`<div class="gm-line">${geschRad(ks)}<div style="min-width:0;"><div class="gm-main">${GESCH[ks[0]].a} &amp; ${GESCH[ks[0]].b}</div><div class="gm-sub">${GESCH[ks[0]].g}</div>${n?`<div class="gm-sub">Auch: ${n}</div>`:''}</div></div>`;
+}
+function geschTag(w){const k=geschOf(w)[0];return k?`<span class="tag"><span class="gm-dot" style="background:${GESCH[k].c}"></span>${GESCH[k].a} &amp; ${GESCH[k].b}</span>`:'';}
 const FLAG_SVG=(()=>{
   const v=(a,b,c)=>`<svg class="kt-flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="${a}"/><rect x="1" width="1" height="2" fill="${b}"/><rect x="2" width="1" height="2" fill="${c}"/></svg>`;
   const h=(a,b,c)=>`<svg class="kt-flag" viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="1" fill="${a}"/><rect y="1" width="3" height="1" fill="${b}"/><rect y="2" width="3" height="1" fill="${c}"/></svg>`;
@@ -939,14 +1004,14 @@ const FLAG_SVG=(()=>{
 function flagHtml(land){return FLAG_SVG[land]||`<span class="kt-emoji">${FLAGS[land]||'🍷'}</span>`;}
 function landKachel(land){return{label:land,icon:flagHtml(land),test:w=>(w.land||'')===land};}
 function ktCount(test){const l=wines.filter(test);return{n:l.length,fl:l.reduce((a,w)=>a+(w.anzahl||0),0)};}
-function ktHtml(onclick,k){const c=ktCount(k.test);return`<button class="kt" onclick="${onclick}"><span class="kt-ic">${k.icon}</span><span class="kt-name">${k.label}</span><span class="kt-cnt">${c.n} · ${c.fl} Fl.</span></button>`;}
+function ktHtml(onclick,k){const c=ktCount(k.test);return`<button class="kt" onclick="${onclick}"><span class="kt-ic">${k.icon}</span><span class="kt-name">${k.tile||k.label}</span><span class="kt-cnt">${c.n} · ${c.fl} Fl.</span></button>`;}
 function renderTiles(){
   const el=document.getElementById('tileView');if(!el)return;
   if(!wines.length){el.innerHTML=`<div class="kt-empty">${winesLoaded?'Keine Weine vorhanden':'Weine werden geladen…'}</div>`;return;}
   const cnt={};wines.forEach(w=>{if(w.land)cnt[w.land]=(cnt[w.land]||0)+1;});
   const lands=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'de'));
   const grp=(t,keys)=>`<div class="kt-lbl">${t}</div><div class="kt-grid">${keys.map(k=>ktHtml(`enterKachel('${k}')`,KACHELN[k])).join('')}</div>`;
-  el.innerHTML=grp('Nach Typ',['rot','weiss','andere'])+grp('Nach Lager',['trink','over','sonst'])
+  el.innerHTML=grp('Nach Typ',['rot','weiss','andere'])+grp('Nach Lager',['trink','over','sonst'])+grp('Nach Geschmack',GESCH_KEYS.map(k=>'g_'+k))
     +(lands.length?`<div class="kt-lbl">Nach Land</div><div class="kt-grid">${lands.map((l,i)=>ktHtml(`enterLand(${i})`,landKachel(l))).join('')}</div>`:'');
   el.dataset.lands=JSON.stringify(lands);
 }
@@ -1055,16 +1120,19 @@ function renderList(){
     if(degF){const terms=degF.split(/[\s,;]+/).filter(t=>t.length>0);const dl=(w.degustation||'').toLowerCase();if(!terms.some(t=>dl.includes(t)))return false;}
     if(fTrink){const s=trinkStatus(w);if(s!==fTrink)return false;}
     if(fInv.size&&!fInv.has(w.inventardatum||'none'))return false;
+    if(fGesch.size&&!geschOf(w).some(k=>fGesch.has(k)))return false;
     return true;
   });
+  const gHaupt=fGesch.size?fGesch:kachel&&kachel.gesch?new Set([kachel.gesch]):null;
   list.sort((a,b)=>{
+    if(gHaupt){const h=(gHaupt.has(geschOf(b)[0])?1:0)-(gHaupt.has(geschOf(a)[0])?1:0);if(h!==0)return h;}
     const n=a.name.localeCompare(b.name,'de');if(n!==0)return n;
     const g=(a.weingut||'').localeCompare(b.weingut||'','de');if(g!==0)return g;
     return(a.jahr||9999)-(b.jahr||9999);
   });
   const bar=document.getElementById('activeBar');
-  if(hasActiveFilters()){const parts=[];if(fTyp)parts.push(fTyp);if(fStatus)parts.push(fStatus);if(fTrink)parts.push(trinkLabel(fTrink));if(fMinBew)parts.push('ab '+fMinBew+'★');if(sorteF)parts.push(sorteF);if(fAnbau)parts.push(fAnbau);if(fLand)parts.push(fLand);if(fEignung)parts.push('Eignung: '+fEignung);if(degF)parts.push('Degustation: '+degF);if(fInv.size)parts.push('Inventar: '+[...fInv].sort().reverse().map(d=>d==='none'?'ohne Datum':fmtDatum(d)).join(', '));document.getElementById('activeBarText').textContent=parts.length?'Filter: '+parts.join(' · '):'Filter aktiv';bar.classList.add('show');}else{bar.classList.remove('show');}
-  renderInvChips();
+  if(hasActiveFilters()){const parts=[];if(fTyp)parts.push(fTyp);if(fStatus)parts.push(fStatus);if(fTrink)parts.push(trinkLabel(fTrink));if(fMinBew)parts.push('ab '+fMinBew+'★');if(sorteF)parts.push(sorteF);if(fAnbau)parts.push(fAnbau);if(fLand)parts.push(fLand);if(fEignung)parts.push('Eignung: '+fEignung);if(degF)parts.push('Degustation: '+degF);if(fGesch.size)parts.push('Geschmack: '+GESCH_KEYS.filter(k=>fGesch.has(k)).map(geschLabel).join(', '));if(fInv.size)parts.push('Inventar: '+[...fInv].sort().reverse().map(d=>d==='none'?'ohne Datum':fmtDatum(d)).join(', '));document.getElementById('activeBarText').textContent=parts.length?'Filter: '+parts.join(' · '):'Filter aktiv';bar.classList.add('show');}else{bar.classList.remove('show');}
+  renderInvChips();renderGeschChips();
   if(appView==='tiles')renderTiles();
   document.getElementById('statTotal').textContent=list.length;
   {const fc=document.getElementById('footCount');if(fc)fc.textContent=(wines?wines.length:0)+' Weine';}
@@ -1090,7 +1158,7 @@ function renderList(){
       ${restMeta?`<div class="wc-meta">${restMeta}</div>`:''}
       ${w.sorte?`<div class="wc-meta" style="display:flex;gap:8px;"><span style="min-width:0;display:flex;align-items:center;gap:5px;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${w.sorte}</span><svg onclick="event.stopPropagation();showRebsorteInfo('${w.id}')" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--wr)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer;flex-shrink:0;vertical-align:middle;box-sizing:content-box;padding:6px;margin:-9px 0 -9px -4px;"><title>Rebsorten-Info</title><path d="M12 3.5v3"/><path d="M12.2 6.2c1.4 -1.3 3.5 -.7 3.3 1.1"/><circle cx="8.5" cy="9.7" r="2.1"/><circle cx="12" cy="9.7" r="2.1"/><circle cx="15.5" cy="9.7" r="2.1"/><circle cx="10.25" cy="13.2" r="2.1"/><circle cx="13.75" cy="13.2" r="2.1"/><circle cx="12" cy="16.7" r="2.1"/></svg></span></div>`:''}
       ${w.eignung?`<div class="wc-meta" style="text-align:left;color:#7A8B5A;font-size:11px;">${w.eignung}</div>`:''}
-      <div class="wc-tags">${statusTag(st)}${tl?`<span class="tag">${tl}</span>`:''}${anbauTag(w.anbau)}</div>
+      <div class="wc-tags">${statusTag(st)}${tl?`<span class="tag">${tl}</span>`:''}${anbauTag(w.anbau)}${geschTag(w)}</div>
       </div></div>
     </div>`;
   }).join('');
@@ -1126,6 +1194,7 @@ function clearForm(){
   setFormBew('gian',0);
   setFormBew('jill',0);
   setLand('');
+  setFormGesch([]);
   renderBildPreview();
 }
 function openAdd(){editingId=null;document.getElementById('modalTitle').innerHTML='<i class="ti ti-plus"></i> Erfassen';clearForm();document.getElementById('addModal').classList.add('open');}
@@ -1297,6 +1366,7 @@ function readForm(){
   w.anbau=document.getElementById('f-anbau').value;
   w.status=document.getElementById('f-status').value;
   w.land=getLand();
+  w.geschmack=formGesch.length?[...formGesch]:null;
   return w;
 }
 async function saveWine(){
@@ -1871,7 +1941,7 @@ const WINE_GAP_FIELDS=[['degustation','Degustation'],['eignung','Eignung'],['aus
 const WINE_TANNIN_TYPEN=new Set(['Rotwein','Brandwein']);
 function wineTanninRelevant(w){return WINE_TANNIN_TYPEN.has(String(w.typ||'').trim());}
 function wineFieldEmpty(w,f){const v=w[f];if(v===null||v===undefined||v==='')return true;if(typeof v==='string'&&!v.trim())return true;if((f==='degustation'||f==='eignung')&&typeof v==='string'&&v.trim().length<40)return true;return false;}
-function computeWineGaps(){const rows=[];(wines||[]).forEach(w=>{if((w.status||'')==='Inaktiv')return;const miss=WINE_GAP_FIELDS.filter(fp=>wineFieldEmpty(w,fp[0])).map(fp=>fp[1]);if(wineTanninRelevant(w)&&wineFieldEmpty(w,'tannin'))miss.push('Tannin');if(miss.length)rows.push({id:w.id,name:w.name||'(ohne Name)',weingut:w.weingut||'',jahr:w.jahr,miss:miss});});rows.sort((a,b)=>b.miss.length-a.miss.length);return rows;}
+function computeWineGaps(){const rows=[];(wines||[]).forEach(w=>{if((w.status||'')==='Inaktiv')return;const miss=WINE_GAP_FIELDS.filter(fp=>wineFieldEmpty(w,fp[0])).map(fp=>fp[1]);if(wineTanninRelevant(w)&&wineFieldEmpty(w,'tannin'))miss.push('Tannin');if(!geschOf(w).length)miss.push('Geschmack');if(miss.length)rows.push({id:w.id,name:w.name||'(ohne Name)',weingut:w.weingut||'',jahr:w.jahr,miss:miss});});rows.sort((a,b)=>b.miss.length-a.miss.length);return rows;}
 function openWineGaps(){if(isViewer)return;document.getElementById('gapTitle').textContent='Weine mit L\u00fccken';const rows=computeWineGaps();GAP_ITEMS=[];let h='';rows.forEach(r=>{const i=GAP_ITEMS.push({kind:'wine-edit',id:r.id})-1;const jahr=r.jahr?(' \u00b7 '+r.jahr):' \u00b7 o. J.';const sub=(r.weingut?r.weingut:'')+jahr+' \u00b7 fehlt: '+r.miss.join(', ');const n=r.miss.length;const tagcls=n>=3?'miss':'nodesc';const tagtxt=n+' '+(n===1?'L\u00fccke':'L\u00fccken');h+='<div class="gap-row"><div class="gap-meta"><div class="gap-name">'+rebEsc(r.name)+'</div><div class="gap-sub">'+rebEsc(sub)+'</div></div><span class="gap-tag '+tagcls+'">'+tagtxt+'</span><button class="gap-act" onclick="gapAct('+i+')">Erg\u00e4nzen &rarr;</button></div>';});document.getElementById('gapList').innerHTML=h||'<div class="gap-empty">Keine L\u00fccken \u2013 alle aktiven Weine sind vollst\u00e4ndig beschrieben.</div>';setGapSkill('https://claude.ai/new?q=Weine%20anreichern%3A%20Enricher%20laufen%20lassen%20%28Skill%20weinkeller-enricher%29','Weine mit Claude anreichern','Startet den Skill «weinkeller-enricher» in Claude (Vorschläge prüfen, dann freigeben).');document.getElementById('gapModal').classList.add('open');}
 function weingutInfoIcon(w){if(!w||!w.weingut||!wgLookup(w.weingut))return '';return `<i class="ti ti-building-castle" onclick="showWeingutInfo('${w.id}')" title="Weingut-Info" style="cursor:pointer;color:var(--wr);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-9px 0 -9px 2px;vertical-align:middle;font-size:22px;"></i>`;}
 function weingutListIcon(w){if(!w||!w.weingut||!wgLookup(w.weingut))return '';return `<i class="ti ti-building-castle" onclick="event.stopPropagation();showWeingutInfo('${w.id}')" title="Weingut-Info" style="cursor:pointer;color:var(--wr);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-9px 0 -9px 2px;vertical-align:middle;font-size:22px;"></i>`;}
@@ -2040,6 +2110,7 @@ function buildDetailHTML(id,w){
     ${w.eignung?topRow('Eignung',`<span style="color:#7A8B5A;white-space:pre-line;">${w.eignung}</span>`):''}
     ${bewLine(w)}
     ${strukLineVals(w.koerper,w.saeure,w.tannin)}
+    ${geschLine(w)}
     ${wR.length?'<div class="dsec">Wein</div>'+mkRows(wR):''}
     ${herkLine(w)}
     ${w.degustation?`<div class="dsec">Degustation</div><div style="font-size:13px;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;margin-bottom:14px;line-height:1.6;">${w.degustation}</div>`:''}
@@ -2097,6 +2168,7 @@ function fillFormFromWine(w){
   setFormBew('gian',w.bewertung_gian||0);
   setFormBew('jill',w.bewertung_jill||0);
   setLand(w.land||'');
+  setFormGesch(geschOf(w));
   renderBildPreview();
 }
 function editWine(id){
@@ -2170,9 +2242,9 @@ function importJSON(input){
 
 /* ── CSV Export ── */
 function exportCSV(){
-  const cols=['name','weingut','jahr','typ','sorte','land','gebiet','region','degustation','eignung','trinktemperatur','dekantierung','ausbau','boden','anbau','status','anzahl','preis','marktpreis','inventardatum','bewertung_jill','bewertung_gian','trinkreife_ab','trinkreife','notizen','lieferant'];
-  const hdr='Name,Weingut,Jahrgang,Typ,Rebsorte,Land,Gebiet,Region,Degustation,Eignung,Trinktemperatur,Dekantierung,Ausbau,Boden,Anbau,Status,Flaschen,Preis CHF,Marktpreis CHF,Inventardatum,Bewertung Jill,Bewertung Gian,Trinkreife ab,Trinkreife bis,Notizen,Lieferant';
-  const rows=wines.map(w=>cols.map(c=>`"${(w[c]||'').toString().replace(/"/g,'""')}"`).join(','));
+  const cols=['name','weingut','jahr','typ','sorte','land','gebiet','region','degustation','eignung','geschmack','trinktemperatur','dekantierung','ausbau','boden','anbau','status','anzahl','preis','marktpreis','inventardatum','bewertung_jill','bewertung_gian','trinkreife_ab','trinkreife','notizen','lieferant'];
+  const hdr='Name,Weingut,Jahrgang,Typ,Rebsorte,Land,Gebiet,Region,Degustation,Eignung,Geschmack,Trinktemperatur,Dekantierung,Ausbau,Boden,Anbau,Status,Flaschen,Preis CHF,Marktpreis CHF,Inventardatum,Bewertung Jill,Bewertung Gian,Trinkreife ab,Trinkreife bis,Notizen,Lieferant';
+  const rows=wines.map(w=>cols.map(c=>`"${(c==='geschmack'?geschOf(w).map(geschLabel).join('; '):w[c]||'').toString().replace(/"/g,'""')}"`).join(','));
   const csv=[hdr,...rows].join('\n');
   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,﻿'+encodeURIComponent(csv);a.download='weinkeller.csv';a.click();
 }
