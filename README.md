@@ -1,3 +1,12 @@
+# Mein Weinkeller – Release Notes v5.4
+
+**Datum:** 31.12.2026 · **Vorherige Version:** v5.3 (Rollback-Punkt `weinkeller_v5.3.html`)
+
+- **Steckbrief als Symbol:** PDF-Symbol in der Aktionsreihe der Detailansicht statt eigener Knopf. Alle Symbole stehen auf einer Zeile; reicht der Platz neben dem Namen nicht, steht die Reihe über dem Weinnamen.
+- Keine Datenbank-Migration. Bedienungsanleitung v5.4 (HTML) nachgeführt, Hilfe-Link zeigt darauf.
+
+---
+
 # Mein Weinkeller – Release Notes v5.3
 
 **Datum:** 31.12.2026 · **Vorherige Version:** v5.2 (Rollback-Punkt `weinkeller_v5.2.html`)
