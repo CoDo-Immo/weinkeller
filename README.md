@@ -1,3 +1,14 @@
+# Mein Weinkeller – Release Notes v5.3
+
+**Datum:** 31.12.2026 · **Vorherige Version:** v5.2 (Rollback-Punkt `weinkeller_v5.2.html`)
+
+- **Weinsteckbrief als PDF:** Knopf «Steckbrief als PDF» in der Detailansicht (auch für Viewer). Dialog mit «Teilen» (Teilen-Menü des Geräts) und «PDF speichern».
+- **Inhalt:** Bild, Trinkreife, Trinktemperatur, Körper/Säure/Tannin, Degustation, Eignung mit Rad, Weinangaben, Weingut. Bewertung und Marktpreis nur, wenn angekreuzt. Nie enthalten: Bestand, Status, Kaufpreis, Lieferant, Notizen, Inventardatum.
+- **Technik:** PDF entsteht im Browser mit jsPDF 4.2.1, geladen von jsDelivr erst beim Antippen (mit Prüfsumme). Schriften Source Sans 3 und Source Serif 4 eingebettet (Datei rund 90 KB grösser). Eine A4-Seite, bei sehr langen Texten zwei.
+- Keine Datenbank-Migration. Bedienungsanleitung v5.3 (HTML) nachgeführt, Hilfe-Link zeigt darauf.
+
+---
+
 # Mein Weinkeller – Release Notes v5.2
 
 **Datum:** 31.12.2026 · **Vorherige Version:** v5.1 (Rollback-Punkt `weinkeller_v5.1.html`)
