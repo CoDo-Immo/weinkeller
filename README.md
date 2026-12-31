@@ -1,3 +1,17 @@
+# Mein Weinkeller – Release Notes v5.2
+
+**Datum:** 31.12.2026 · **Vorherige Version:** v5.1 (Rollback-Punkt `weinkeller_v5.1.html`)
+
+- **Eignung statt Geschmack:** Gruppe «Nach Eignung» (als antippbare Rosette statt neun Kacheln), Filter, Formular, Lücken-Finder und CSV-Spalte «Eignung nach Geschmack». Das DB-Feld heisst weiterhin `wines.geschmack`.
+- **Angleichung an die Rezepte-App 3.3:** Felder und Kacheln zählen «Haupt + Neben», Zwischenstufe mit Weintyp-Kacheln (entfällt bei nur einem Typ), Zwischentitel in der Liste, Filter «nur Hauptrichtung».
+- **Detailansicht:** Rad und Gerichte gemeinsam im Abschnitt «Eignung». **Liste:** Rad statt Eignungstext; bei aktiver Eignungssuche zusätzlich die passenden Einträge.
+- **Navigation:** Zurück schrittweise, «Übersicht» direkt zur Startseite.
+- **Sicherheit:** Schreibrechte hängen neu an der Rolle `owner` in `app_metadata` (nur serverseitig änderbar) statt an `user_metadata`. Migration `rls_rolle_aus_app_metadata`, am 31.12.2026 in Supabase ausgeführt. Einmal neu anmelden.
+- **Backup:** sichert neu auch das Datenbankschema (`schema.sql`) und die Tabelle `rezept_weine`; Wein-CSV mit Inventardatum und Eignung nach Geschmack.
+- Bedienungsanleitung v5.2 (HTML) nachgeführt, inkl. Backup-Teil (B10, E5).
+
+---
+
 # Mein Weinkeller – Release Notes v5.1
 
 **Datum:** 30.12.2026 · **Vorherige Version:** v5.0 (Rollback-Punkt `weinkeller_v5.0.html`)
